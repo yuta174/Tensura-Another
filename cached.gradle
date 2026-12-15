@@ -1,0 +1,35 @@
+// Offline build for a named client and a fully installed, patched NeoForge runtime.
+plugins { id 'base' }
+version = '0.1.31-rc1'
+def runtimeDir = file(providers.gradleProperty('cachedRuntime').get())
+def namedClient = file(providers.gradleProperty('namedClient').get())
+def moduleDir = file(providers.gradleProperty('modules').get())
+def classesDir = layout.buildDirectory.dir('cached/classes')
+def patchedServer = new File(runtimeDir, 'libraries/net/neoforged/neoforge/21.1.262/neoforge-21.1.262-server.jar')
+def classpathFiles = files(patchedServer, namedClient,
+        fileTree(moduleDir) { include '*.jar' },
+        fileTree(new File(runtimeDir, 'libraries')) { include '**/*.jar' },
+        fileTree(new File(runtimeDir, 'mods')) { include '*.jar'; exclude 'tensura-another*.jar', '*probe*.jar' })
+def sources = fileTree('src/main/java') { include '**/*.java' }
+tasks.register('compileCached', Exec) {
+    inputs.files(sources, classpathFiles)
+    outputs.dir(classesDir)
+    doFirst {
+        delete(classesDir)
+        mkdir(classesDir)
+        commandLine(new File(System.getProperty('java.home'), 'bin/java'),
+                '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-source', '21', '-target', '21', '-proc:none',
+                '-classpath', classpathFiles.asPath, '-d', classesDir.get().asFile)
+        args sources.files.sort()
+    }
+}
+tasks.register('addonJar', Jar) {
+    dependsOn 'compileCached'
+    archiveFileName = "tensura-another-${project.version}.jar"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from classesDir
+    from 'src/main/resources'
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}
+tasks.named('assemble') { dependsOn 'addonJar' }

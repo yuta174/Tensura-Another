@@ -1,0 +1,62 @@
+{
+  "sakanade": {
+    "subtitle": "subtitles.tensura_another.sakanade",
+    "sounds": [
+      "tensura_another:sakanade"
+    ]
+  },
+  "sakanade_inner": {
+    "subtitle": "subtitles.tensura_another.sakanade",
+    "sounds": [
+      "tensura_another:sakanade_inner"
+    ]
+  },
+  "authority": {
+    "subtitle": "subtitles.tensura_another.authority",
+    "sounds": [
+      "tensura_another:authority"
+    ]
+  },
+  "law": {
+    "subtitle": "subtitles.tensura_another.law",
+    "sounds": [
+      "tensura_another:law"
+    ]
+  },
+  "vector": {
+    "subtitle": "subtitles.tensura_another.vector",
+    "sounds": [
+      "tensura_another:vector"
+    ]
+  },
+  "causal": {
+    "subtitle": "subtitles.tensura_another.causal",
+    "sounds": [
+      "tensura_another:causal"
+    ]
+  },
+  "world": {
+    "subtitle": "subtitles.tensura_another.world",
+    "sounds": [
+      "tensura_another:world"
+    ]
+  },
+  "release": {
+    "subtitle": "subtitles.tensura_another.release",
+    "sounds": [
+      "tensura_another:release"
+    ]
+  },
+  "denied": {
+    "subtitle": "subtitles.tensura_another.denied",
+    "sounds": [
+      "tensura_another:denied"
+    ]
+  },
+  "perception": {
+    "subtitle": "subtitles.tensura_another.perception",
+    "sounds": [
+      "tensura_another:perception"
+    ]
+  }
+}

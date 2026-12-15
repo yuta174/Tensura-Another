@@ -1,0 +1,11 @@
+# Inverted World release and load checks
+
+Authority Inversion → Hijack checks that the foreign Inverted World is active and allowed at its anchor before it evaluates the contest or spends 150,000 current magicules. This closes a timing gap between a region change and the next ten-tick field update. Native Authority restrictions also still apply to the claim.
+
+Release → Release selected field law removes the current Law selection from the owner's Inverted World. Removing the final law closes the field and drops its claims. Cached memberships stop applying that field immediately and another live overlapping field can still take effect. The owner can open a new field through the normal activation. This change makes selected-law release consistent whether one law or several are active.
+
+The test-only SkillProbe can run the isolated load case with `-Dinversion.worldLoad=true`. It opens fields through native Amatsu slot dispatch in a disposable dedicated server. First it installs a native cuboid restriction on the anchor and attempts Hijack before a membership update. It removes the restriction to prove that the same native contest succeeds. It then releases the lease and the sole law, checks immediate effect removal, and reopens the field.
+
+The crowd fixture placed 320 stationary cows in one loaded area. A single radius-128 field affected 256 cows. Then 32 overlapping fields were maintained at the same site. The 33rd activation was declined with no opening charge. The fixture warms up 20 times, then samples 100 synchronous calls to the production field update on the server thread. It does not advance the game clock during sampling. The sample includes local entity queries, eligibility, membership reconciliation and upkeep. It excludes ordinary server ticks, network traffic, chunk generation and client rendering. The load fixture does not establish client FPS or sustained TPS under combat.
+
+The exact observations and timings are packaged under evidence/amatsu-world-*.txt. Existing limits apply across every power preset. An entity past the membership cap can wait for a slot to open on a later scan, and the fixture does not promise nearest-first selection when a field is saturated.

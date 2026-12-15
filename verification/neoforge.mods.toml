@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="inversionprobe"
+version="1"
+displayName="Inversion verification fixture"
+[[dependencies.inversionprobe]]
+modId="tensura"
+type="required"
+versionRange="[2.0.1.5]"
+ordering="AFTER"
+side="BOTH"

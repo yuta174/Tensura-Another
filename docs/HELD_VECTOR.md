@@ -1,0 +1,11 @@
+# Held Vector and slot lifetime
+
+A tap uses the already documented Vector selection. The held stance begins its first sweep after four held ticks and evaluates at most once every four ticks. It checks the normal 16-block Vector range, requires a supported moving projectile, and projects five ticks of current motion toward the wielder's slightly expanded hitbox. It also checks that terrain allows that segment and that the branch is not already exempt. This is a short straight-line estimate. Homing and acceleration may change trajectory after the check. Stationary effects and beams need their own handling.
+
+A native hold is tied to the specific active skill instance, slot, mode, subfunction, and dimension. Player slots are revalidated before every held callback. A mismatch ends the current hold. New activations discard prior ManasCore timers for this skill so a same-mode press from a different slot can start its own timer. Releasing a different key does not remove the current timer. ManasCore's same-slot, same-mode release has no activation sequence, so this implementation follows the native callback ordering for that case. Logout, dimension exit and forgetting Amatsu end the transient state. Inverted World maintains its own state and is independent of these timers.
+
+The implementation still uses native cooldown rules, one normal charge per successfully selected projectile, the original projectile entity, and its normal provenance. Holding an empty stance does not spend resources. The usual optional passive defense remains separate from active interception.
+
+To replay, run the supplied SkillProbe in a disposable dedicated install with `-Dinversion.heldVector=true`. The fixture uses a survival ServerPlayer with a mock connection and invokes ManasCore's actual press, hold timer and release paths. It positions arrows and checks their real owners, velocities and the caster's balance. It does not exercise a graphical client's physical inputs or connected-player packet timing.
+
+The release JAR was compiled using the source archive's tools/build_cached.py and the pinned mapped runtime. The Gradle wrapper and settings remain in the source. The configuration for the former Gradle installation was unavailable after workspace cleanup.
