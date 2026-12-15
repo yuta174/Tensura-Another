@@ -1,6 +1,12 @@
 # Tensura Another 0.1.31-rc1
 
-Historical development notes follow. See the bundle INSTALL and RESULTS for current qualification.
+A development addon for **Minecraft Java Edition 1.21.1**, built for the NeoForge ecosystem and the Tensura Reincarnated mod stack.
+
+Tensura Another adds and extends high-complexity gameplay systems, including Sakanade, Amatsu modes, Limit Breaker, perception and movement effects, field interactions, and multiplayer-aware ability behavior. This repository contains development source, technical notes, test evidence, and release-candidate materials.
+
+> **Status:** This is a development release candidate, not a stable release. Compatibility depends on the exact dependency versions listed below. Back up worlds and test in a disposable instance before installing. Features and verification coverage are described in the sections and documents below; unverified integrations are explicitly called out.
+
+See the bundled installation and results documents for the current release-candidate instructions and verification details.
 
 Development build for Minecraft Java 1.21.1 and Java 21. Install the addon on both the client and server with NeoForge 21.1.262, Tensura Reincarnated 2.0.1.5, ManasCore 4.0.0.2, Architectury 13.0.8, GeckoLib 4.9.3, SmartBrainLib 1.16.7 and TerraBlender 4.1.0.8. Copy tensura-another-0.1.30-dev.jar into mods and start a disposable world. The verification fixtures belong only in development.
 
@@ -59,6 +65,6 @@ Use verification/SkillProbe.java with the production addon on a separate disposa
 
 **Build identity.** The packaged addon is `build/libs/tensura-another-0.1.30-dev.jar`, 222593 bytes, SHA-256 `f759764b1cfe580665d5603cdb413a07d1cbf044d3b64aa0d95f32a8ba6fa07b`. Replace the previous Tensura Another development JAR in both mods directories. Keep a backup of the gameplay world when trying a development build. The source ZIP includes the test-only mods as source. Install only the gameplay JAR in a normal pack.
 
-## Private RC1 build
+## Release-candidate build
 
-The icon-updated JAR is in [downloads](downloads/). See [installation](RC1-INSTALL.md) and [RC1 results](RC1-RESULTS.md). The supplied icon is for this private repository; the replacement artwork has not been checked in-game. This is a release candidate, not a stable public release.
+The icon-updated JAR is in [downloads](downloads/). See [installation](RC1-INSTALL.md) and [RC1 results](RC1-RESULTS.md). The supplied icon is included in this repository; the replacement artwork has not been checked in-game. This is a release candidate, not a stable release.
